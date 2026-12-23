@@ -53,7 +53,6 @@ function saveChoice(analytics) {
   choice = { version: consentVersion, analytics, savedAt: new Date().toISOString() };
   try { localStorage.setItem(consentKey, JSON.stringify(choice)); } catch { /* Respeita a escolha em memória. */ }
   document.querySelector('.privacy-banner')?.remove();
-  document.documentElement.style.setProperty('--privacy-banner-height', '0px');
   if (analytics && !wasEnabled) enableAnalytics();
 }
 
@@ -91,12 +90,7 @@ export function bindPrivacy() {
     banner.querySelector('[data-reject]').onclick = () => saveChoice(false);
     banner.querySelector('[data-accept]').onclick = () => saveChoice(true);
     banner.querySelector('[data-manage]').onclick = event => showPanel(event.currentTarget);
-    document.body.append(banner);
-    const observer = new ResizeObserver(() => {
-      if (banner.isConnected) document.documentElement.style.setProperty('--privacy-banner-height', `${banner.getBoundingClientRect().height}px`);
-      else observer.disconnect();
-    });
-    observer.observe(banner);
+    document.querySelector('footer').before(banner);
   }
   if (choice?.analytics && !sdk) enableAnalytics();
 }
@@ -110,7 +104,6 @@ if (typeof window !== 'undefined') window.addEventListener('storage', event => {
     if (value?.version === consentVersion && typeof value.analytics === 'boolean') choice = value;
   } catch { /* Nenhum consentimento válido equivale a métricas desligadas. */ }
   document.querySelector('.privacy-banner')?.remove();
-  document.documentElement.style.setProperty('--privacy-banner-height', '0px');
   if (panel) panel.querySelector('[data-analytics-choice]').checked = Boolean(choice?.analytics);
   bindPrivacy();
 });

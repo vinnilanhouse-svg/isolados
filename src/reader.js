@@ -1,3 +1,4 @@
+import { chapterThumbnail } from './chapter-covers.js';
 import { chapterCommunity } from './community.js';
 
 export function escapeHtml(value) {
@@ -17,12 +18,17 @@ export function siteChapters(chapters) {
     .toSorted((a, b) => a.number - b.number);
 }
 
+// Nos locais com numeração própria, mostre só o título sem alterar o original.
+export function chapterTitle(chapter) {
+  return escapeHtml(chapter.title.replace(/^cap\s+\d+\s*-\s*/i, ''));
+}
+
 export function chapterIndex(chapters) {
   return `<div class="chapter-list">${chapters.map(chapter => `
     <a href="#/capitulos/${chapter.number}">
-      ${chapterArtwork(chapter.cover, 'chapter-index-artwork')}
+      ${chapterArtwork({...chapter.cover, src: chapterThumbnail(chapter.number)}, 'chapter-index-artwork')}
       <span class="chapter-number">${String(chapter.number).padStart(2, '0')}</span>
-      <div><h2>${escapeHtml(chapter.title)}</h2>${chapter.text === null ? '<p>Texto a inserir pelo autor</p>' : ''}</div>
+      <div><h2>${chapterTitle(chapter)}</h2>${chapter.text === null ? '<p>Texto a inserir pelo autor</p>' : ''}</div>
       <span aria-hidden="true">↗</span>
     </a>`).join('')}</div>`;
 }
@@ -41,7 +47,7 @@ export function chapterReading(chapters, number) {
     : '<span class="placeholder">Texto a inserir</span><p class="empty-text">O texto deste capítulo ainda não está disponível no site.</p>';
   return `<article class="reading chapter-reading" data-chapter="${chapter.number}">
     <span class="eyebrow">CAPÍTULO ${String(chapter.number).padStart(2, '0')}</span>
-    <h2>${escapeHtml(chapter.title)}</h2>
+    <h2>${chapterTitle(chapter)}</h2>
     ${chapterArtwork(chapter.cover, 'chapter-reading-artwork', 'eager')}
     <details class="reading-settings">
       <summary>Ajustar leitura</summary>

@@ -1,23 +1,7 @@
-import { chapterArtwork, escapeHtml } from './reader.js';
+import { escapeHtml } from './reader.js';
 import { defaultReadingPreferences, getReadingPreferences, saveReadingPreferences, getReadingProgress, saveReadingProgress } from './reading-state.js';
 
 let pendingResume = null;
-
-export function startReadingCard(chapters) {
-  const first = chapters.find(chapter => chapter.number === 1);
-  if (!first) return '';
-  return `<section class="start-reading" aria-label="Comece por aqui">
-    ${chapterArtwork(first.cover, 'start-reading-cover')}
-    <div class="start-reading-copy">
-      <span class="reading-paper-label">COMECE POR AQUI</span>
-      <h2>${escapeHtml(first.title)}</h2>
-      <div class="start-reading-actions">
-        <a href="#/capitulos/${first.number}">Ler o primeiro capítulo <span aria-hidden="true">→</span></a>
-        <a href="#/sobre">Ler a sinopse <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>`;
-}
 
 export function resumeReadingCard(chapters) {
   const saved = getReadingProgress();

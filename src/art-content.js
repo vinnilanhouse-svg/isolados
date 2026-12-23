@@ -1,3 +1,4 @@
+import { chapterThumbnail } from './chapter-covers.js';
 import { chapters } from './chapters.js';
 import { characters } from './characters.js';
 
@@ -6,7 +7,7 @@ export const chapterArtworks = chapters.map(chapter => ({
   kind: 'chapter',
   title: chapter.title,
   src: chapter.cover.src,
-  thumbnail: `/images/art-thumbnails/chapter-${String(chapter.number).padStart(2, '0')}.webp`,
+  thumbnail: chapterThumbnail(chapter.number),
   width: 720, height: 480,
   alt: chapter.cover.alt,
   href: `#/capitulos/${chapter.number}`,

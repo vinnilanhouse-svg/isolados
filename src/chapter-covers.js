@@ -15,3 +15,7 @@ export const chapterCovers = Object.fromEntries([
   width: 1536,
   height: 1024
 }]));
+
+export function chapterThumbnail(number) {
+  return `/images/art-thumbnails/chapter-${String(number).padStart(2, '0')}.webp`;
+}

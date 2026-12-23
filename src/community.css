@@ -33,9 +33,9 @@
 .legal-reading h2{font:normal 33px/1.4 Georgia,serif}.legal-reading h3{font:normal 24px/1.4 Georgia,serif;margin:32px 0 14px}
 .legal-reading li{margin:0 0 12px}.legal-reading ul{padding-left:23px}
 .legal-privacy-button{min-height:44px;max-width:100%;padding:10px 15px;border:1px solid var(--purple);background:var(--surface);color:var(--purple);font:15px/1.6 Georgia,serif;cursor:pointer}
-body{padding-bottom:var(--privacy-banner-height,0px)}
+
 body.privacy-open{overflow:hidden}
-.privacy-banner{position:fixed;z-index:15;inset:auto 0 0;background:var(--surface);color:var(--ink);border-top:2px solid var(--purple);padding:19px max(24px,calc((100% - 1380px)/2));box-shadow:0 -3px 18px #0002;display:flex;align-items:center;justify-content:space-between;gap:25px;font:14px/1.6 Georgia,serif}
+.privacy-banner{background:var(--surface);color:var(--ink);border-top:2px solid var(--purple);padding:19px max(24px,calc((100% - 1380px)/2));box-shadow:0 -3px 18px #0002;display:flex;align-items:center;justify-content:space-between;gap:25px;font:14px/1.6 Georgia,serif}
 .privacy-banner>div:first-child{max-width:730px;min-width:0}.privacy-banner strong{font-size:17px}.privacy-banner p{margin:5px 0 0}.privacy-banner a,.privacy-panel a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
 .privacy-banner-actions,.privacy-panel-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .privacy-banner button,.privacy-panel-actions button{min-height:44px;padding:10px 14px;border:1px solid var(--purple);background:var(--paper);color:var(--purple);font:14px/1.5 Georgia,serif;cursor:pointer}

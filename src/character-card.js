@@ -4,7 +4,7 @@ export function characterCard(character, detail = false) {
   const href = `#/personagens/${character.name.toLowerCase()}`;
   return `<article class="character-card">
     <div class="character-photo character-photo--individual">
-      <img src="${escapeHtml(character.image)}" loading="lazy" decoding="async" alt="${escapeHtml(character.codename)} — ${escapeHtml(character.name)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <img src="${detail ? escapeHtml(character.image) : `/images/art-thumbnails/character-${character.name.toLowerCase()}.webp`}" loading="lazy" decoding="async" alt="${escapeHtml(character.codename)} — ${escapeHtml(character.name)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
       <div class="portrait-placeholder" hidden><span>Retrato indisponível</span><b aria-hidden="true">${character.name.charAt(0)}</b></div>
     </div>
     <span class="eyebrow">PERSONAGEM</span>
