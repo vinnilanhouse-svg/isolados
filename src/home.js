@@ -30,6 +30,12 @@ function spotlight() {
     <div class="frame spotlight-inner">
       <div class="book-intro">
         <p class="byline">Um livro de ${book.author}</p>
+        <!-- Recolore o traço do título sem mudar o arquivo original. -->
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <filter id="title-red" color-interpolation-filters="sRGB">
+            <feColorMatrix values="1 0 0 0 0   0 .35 .65 0 0   .15 0 .85 0 0   0 0 0 1 0"/>
+          </filter>
+        </svg>
         <h1><img src="/images/destaques/titulo.webp" width="1200" height="420" alt="ISOLADOS"></h1>
         <p class="motto">${escapeHtml(book.tagline)}.</p>
         <div class="book-actions">

@@ -76,7 +76,7 @@ body.appearance-open{overflow:hidden}
 
 /* A decoração do rodapé acompanha o elemento escolhido, atrás do conteúdo. */
 :root{--footer-element-art:url('/images/elements/air.svg');--footer-element-glow:#bca7dc12;--footer-element-rule:#bca7dc55}
-:root[data-theme='fire']{--footer-element-art:url('/images/elements/fire.svg');--footer-element-glow:#d5843f1a;--footer-element-rule:#bd74454d}
+:root[data-theme='fire']{--footer-element-art:url('/images/elements/fire.svg');--footer-element-glow:#d53f491a;--footer-element-rule:#bd454d4d}
 :root[data-theme='water']{--footer-element-art:url('/images/elements/water.svg');--footer-element-glow:#56a9d41c;--footer-element-rule:#7797d355}
 :root[data-theme='stone']{--footer-element-art:url('/images/elements/earth.svg');--footer-element-glow:#d4ac7d12;--footer-element-rule:#c4ad865c}
 footer{position:relative;isolation:isolate;border-top-color:var(--footer-element-rule)}
