@@ -32,8 +32,17 @@ function spotlight() {
         <p class="byline">Um livro de ${book.author}</p>
         <!-- Recolore o traço do título sem mudar o arquivo original. -->
         <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-          <filter id="title-red" color-interpolation-filters="sRGB">
+          <filter id="title-fire" color-interpolation-filters="sRGB">
             <feColorMatrix values="1 0 0 0 0   0 .35 .65 0 0   .15 0 .85 0 0   0 0 0 1 0"/>
+          </filter>
+          <filter id="title-water" color-interpolation-filters="sRGB">
+            <feColorMatrix values=".33 0 .67 0 0   .7 0 .3 0 0   1 0 0 0 0   0 0 0 1 0"/>
+          </filter>
+          <filter id="title-stone" color-interpolation-filters="sRGB">
+            <feColorMatrix values=".83 0 .17 0 0   .65 0 .35 0 0   1 0 0 0 0   0 0 0 1 0"/>
+          </filter>
+          <filter id="title-cloud" color-interpolation-filters="sRGB">
+            <feColorMatrix values="1 0 0 0 0   .86 0 .14 0 0   .22 0 .78 0 0   0 0 0 1 0"/>
           </filter>
         </svg>
         <h1><img src="/images/destaques/titulo.webp" width="1200" height="420" alt="ISOLADOS"></h1>

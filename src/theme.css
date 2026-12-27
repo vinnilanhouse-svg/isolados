@@ -75,10 +75,10 @@ body.appearance-open{overflow:hidden}
 @media(max-width:420px){.appearance-panel{padding:20px;width:calc(100% - 24px)}.appearance-options{gap:12px}.theme-option-card{padding:18px 8px 14px;min-height:134px}}
 
 /* A decoração do rodapé acompanha o elemento escolhido, atrás do conteúdo. */
-:root{--footer-element-art:url('/images/elements/air.svg');--footer-element-glow:#bca7dc12;--footer-element-rule:#bca7dc55}
+:root{--footer-element-art:url('/images/elements/air.svg');--footer-element-glow:#ffda3912;--footer-element-rule:#ffda3955}
 :root[data-theme='fire']{--footer-element-art:url('/images/elements/fire.svg');--footer-element-glow:#d53f491a;--footer-element-rule:#bd454d4d}
 :root[data-theme='water']{--footer-element-art:url('/images/elements/water.svg');--footer-element-glow:#56a9d41c;--footer-element-rule:#7797d355}
-:root[data-theme='stone']{--footer-element-art:url('/images/elements/earth.svg');--footer-element-glow:#d4ac7d12;--footer-element-rule:#c4ad865c}
+:root[data-theme='stone']{--footer-element-art:url('/images/elements/earth.svg');--footer-element-glow:#d4a6ff12;--footer-element-rule:#d4a6ff5c}
 footer{position:relative;isolation:isolate;border-top-color:var(--footer-element-rule)}
 footer::before{content:'';position:absolute;inset:0;width:100%;pointer-events:none;z-index:-1;transform:none;opacity:1;background-image:var(--footer-element-art),radial-gradient(ellipse at 8% 100%,var(--footer-element-glow),transparent 65%);background-size:100% 100%,100% 100%;background-position:0 0,0 0;background-repeat:no-repeat}
 @media(prefers-reduced-motion:no-preference){
